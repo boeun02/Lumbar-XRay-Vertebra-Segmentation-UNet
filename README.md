@@ -2,7 +2,7 @@
 
 Multi-class semantic segmentation of vertebrae on lateral lumbar spine X-rays, built as a **model-assisted labeling pipeline**: a U-Net trained on manually annotated images generates draft annotations that annotators open and correct directly in their labeling tool.
 
-Developed during a part-time AI developer role at a medical AI startup (Oct 2023 – Feb 2024).
+Developed during a part-time AI developer role at a medical AI startup (Oct 2023 – Jan 2024).
 
 > **Note:** Training images are not included because they are patient X-rays. Only code and working notes are published.
 
