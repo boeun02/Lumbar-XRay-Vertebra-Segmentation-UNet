@@ -19,7 +19,7 @@ Developed during a part-time AI developer role at a medical AI startup (Oct 2023
 | **Model** | U-Net implemented from scratch (TensorFlow/Keras) |
 | **Environment** | Google Colab (GPU) |
 
-A YOLOv8-seg model was developed in parallel as an alternative approach ([yolo_for_latxray](https://github.com/boeun02/yolo_for_latxray)). Based on a qualitative comparison of the predicted masks, U-Net was selected and deployed.
+A YOLOv8-seg model was developed in parallel as an alternative approach ([Lumbar-XRay-Vertebra-Segmentation-YOLOv8](https://github.com/boeun02/Lumbar-XRay-Vertebra-Segmentation-YOLOv8)). Based on a qualitative comparison of the predicted masks, U-Net was selected and deployed.
 
 ## Pipeline
 
@@ -35,14 +35,29 @@ per-class color masks + pixel-level class CSV
 AnyLabeling-compatible .json  →  annotators review and correct
 ```
 
-| Step | Folder | What it does |
+| Step | Files | What it does |
 |---|---|---|
-| 1 | `1.mask생성/` | `create_mask.py` converts labelme polygons into RGB masks, one color per class |
-| 2 | `2. model_training/` | U-Net training notebooks. `delete_jpg.py` removes images whose masks are missing so image/mask pairs stay aligned |
-| 3 | `3. model로 color mask와 csv 생성/` | Inference: per-class colored masks, overlays, and a `(row, column, class)` CSV |
-| 4 | `4. model로 json 파일 생성/` | Converts predicted masks into AnyLabeling-format JSON so predictions load as editable annotations |
+| 1 | `src/create_mask.py` | Converts labelme polygons into RGB masks, one color per class |
+| 2 | `notebooks/1_train_unet_*.ipynb`, `src/delete_jpg.py` | U-Net training (v1 binary, v2 13-class). `delete_jpg.py` removes images whose masks are missing so image/mask pairs stay aligned |
+| 3 | `notebooks/2_predict_*.ipynb` | Inference: per-class colored masks and a `(row, column, class)` CSV |
+| 4 | `notebooks/3_predict_v3_anylabeling_json.ipynb` | Converts predicted masks into AnyLabeling-format JSON so predictions load as editable annotations |
+| – | `notebooks/debug_single_image.ipynb` | Sanity check on a single image (class count, min/max, side-by-side view) |
 
-Each folder contains a `.hwpx` working note (Korean) describing the step in detail.
+## Repository structure
+
+```
+├── src/                 # standalone scripts (mask generation, file cleanup)
+├── notebooks/           # Colab notebooks, numbered by pipeline step
+├── docs/                # per-step working notes (Korean, original wording kept)
+│   └── dev-notes/       # versioned code snippets kept during development
+└── requirements.txt
+```
+
+Notebook outputs were cleared and image file names were replaced with `sample.jpg` so that no patient data remains in the repository.
+
+## Project history
+
+Written in 2023 as one of my first ML projects, and restructured in 2026: folders renamed, `.txt` / `.hwpx` notes converted to Markdown, notebook outputs cleared. **The code logic itself was not changed.** The original layout is preserved in the [`2023-original`](https://github.com/boeun02/Lumbar-XRay-Vertebra-Segmentation-UNet/tree/2023-original) branch.
 
 ## Model
 
